@@ -1,68 +1,178 @@
 ---
+import ActionLink from "../components/ui/ActionLink.astro";
 import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
 import { articles, projects } from "../lib/content";
+const currentRole = profile.experience[0];
 const posts = await articles();
-const work = await projects();
+const work = (await projects()).filter((p) => p.data.featured).slice(0, 3);
 ---
 
-<Base title="Software engineer">
-  <section class="hero">
-    <p class="eyebrow">Paris, France · Portfolio & notes</p>
-    <h1>
-      Thoughtful software.
-      <br />
-      <em>Built with care.</em>
-    </h1>
-    <div class="intro">
-      <p>
-        I’m Mourad Chibane, a software engineer based in Paris. This is my space
-        for selected work and notes on software engineering.
-      </p>
-      <a class="button" href="/about/">
-        A little about me <span>↗</span>
+<Base
+  title="Software architecture & engineering excellence"
+  description={profile.description}
+>
+  <div class="home">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div>
+        <p class="eyebrow">
+          {profile.name} · {profile.location}
+        </p>
+        <h1 id="home-title">
+          Software architecture.
+          <br />
+          <em>Stronger engineering foundations.</em>
+        </h1>
+        <p class="home-role">
+          {currentRole.role} at {currentRole.employer}.
+        </p>
+        <p class="home-introduction">
+          My experience brings together modular .NET applications, reusable
+          developer tooling, and engineering practices that help teams evolve
+          complex software.
+        </p>
+        <div class="home-actions">
+          <ActionLink href="/projects/">
+            Explore projects <span aria-hidden="true">→</span>
+          </ActionLink>
+          <a href={profile.resume}>
+            View résumé <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <figure class="engineering-map">
+        <figcaption class="eyebrow">Engineering approach</figcaption>
+        <div class="map-node">
+          <span>01 / Product</span>
+          <strong>Applications built to evolve</strong>
+          <p>Clear boundaries. Focused modules.</p>
+        </div>
+        <div class="map-connector" aria-hidden="true">
+          ↓
+        </div>
+        <div class="map-node">
+          <span>02 / Foundation</span>
+          <strong>Shared technical foundations</strong>
+          <p>Reusable components and build conventions.</p>
+        </div>
+        <div class="map-connector" aria-hidden="true">
+          ↓
+        </div>
+        <div class="map-node">
+          <span>03 / Practice</span>
+          <strong>Quality in the workflow</strong>
+          <p>Automated checks. Documented decisions.</p>
+        </div>
+      </figure>
+    </section>
+    <section class="home-work" aria-labelledby="work-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="eyebrow">Experience in practice</p>
+          <h2 id="work-title">Selected work</h2>
+        </div>
+        <a href="/projects/">
+          All projects <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="home-work-grid">
+        {work.map((project, index) => (
+          <article
+            class:list={[
+              "home-project",
+              { "home-project-featured": index === 0 },
+            ]}
+          >
+            <p class="eyebrow">{project.data.employer}</p>
+            <p class="home-project-number" aria-hidden="true">
+              0{index + 1}
+            </p>
+            <h3>
+              <a href={"/projects/" + project.id + "/"}>{project.data.title}</a>
+            </h3>
+            <p>{project.data.description}</p>
+            <a
+              class="home-read"
+              href={"/projects/" + project.id + "/"}
+              aria-label={"Read case study: " + project.data.title}
+            >
+              Read case study <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="home-expertise" aria-labelledby="expertise-title">
+      <div class="home-section-heading">
+        <div>
+          <p class="eyebrow">How I contribute</p>
+          <h2 id="expertise-title">From architecture to everyday practice</h2>
+        </div>
+      </div>
+      <div class="home-expertise-grid">
+        <article>
+          <h3>Software architecture</h3>
+          <p>
+            Modular applications, explicit responsibilities, and technical
+            decisions that stay understandable as software grows.
+          </p>
+        </article>
+        <article>
+          <h3>Engineering quality</h3>
+          <p>
+            Shared build tooling and automated checks that make consistent
+            engineering practices part of the workflow.
+          </p>
+        </article>
+        <article>
+          <h3>Technical leadership</h3>
+          <p>
+            Hands-on delivery, code review, and mentoring that connect technical
+            direction with the team's daily work.
+          </p>
+        </article>
+      </div>
+      <a class="home-read" href="/about/">
+        About my experience <span aria-hidden="true">→</span>
       </a>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <h2>Selected work</h2>
-      <a href="/projects/">All projects ↗</a>
-    </div>
-    {work.length ? (
-      work.slice(0, 3).map((p) => (
-        <article class="card">
-          <h3>
-            <a href={"/projects/" + p.id + "/"}>{p.data.title}</a>
-          </h3>
-          <p>{p.data.description}</p>
-        </article>
-      ))
-    ) : (
-      <p class="muted">
-        Project case studies are being prepared. In the meantime, explore my{" "}
-        <a href="https://github.com/chibanemourad">work on GitHub ↗</a>.
-      </p>
+    </section>
+    {posts.length > 0 && (
+      <section class="home-writing" aria-labelledby="writing-title">
+        <div class="home-section-heading">
+          <div>
+            <p class="eyebrow">Ideas & explanations</p>
+            <h2 id="writing-title">From the notebook</h2>
+          </div>
+          <a href="/blog/">
+            All writing <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        {posts.slice(0, 3).map((post) => (
+          <article class="home-post">
+            <time datetime={post.data.date.toISOString()}>
+              {post.data.date.toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+                timeZone: "UTC",
+              })}
+            </time>
+            <div>
+              <h3>
+                <a href={"/blog/" + post.id + "/"}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.description}</p>
+              <a
+                class="home-read"
+                href={"/blog/" + post.id + "/"}
+                aria-label={"Read article: " + post.data.title}
+              >
+                Read article <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
     )}
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <h2>From the notebook</h2>
-      <a href="/blog/">All writing ↗</a>
-    </div>
-    {posts.length ? (
-      posts.slice(0, 3).map((p) => (
-        <article class="card">
-          <h3>
-            <a href={"/blog/" + p.id + "/"}>{p.data.title}</a>
-          </h3>
-          <p>{p.data.description}</p>
-        </article>
-      ))
-    ) : (
-      <p class="muted">
-        A place for future articles on software engineering. New notes will
-        appear here.
-      </p>
-    )}
-  </section>
+  </div>
 </Base>
