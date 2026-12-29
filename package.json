@@ -18,19 +18,19 @@
     "prebuild": "npm run tokens:build"
   },
   "dependencies": {
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.4",
-    "astro": "7.4.4"
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.64.1",
-    "eslint": "10.14.0",
-    "prettier": "3.9.10",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
-    "style-dictionary": "5.7.1",
+    "style-dictionary": "5.8.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.72.1"
+    "typescript-eslint": "8.79.0"
   }
 }
